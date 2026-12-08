@@ -1,0 +1,44 @@
+{
+  "editor.detectIndentation": false,  
+  "editor.insertSpaces": false,
+  "editor.indentSize": "tabSize",
+  "editor.tabSize": 2,
+  "editor.useTabStops": true,  
+  "window.zoomLevel": 2.6,
+  "editor.fontSize": 15.5,
+  "chat.fontSize": 16,
+  "chat.editor.fontSize": 14,
+  "editor.fontFamily": "'Google Sans Code', Consolas,'Courier New', monospace",
+  "editor.fontWeight": "100",
+	"editor.codeLens": false,	
+	"editor.hover.enabled": "on",	
+	"editor.hover.sticky": true,
+	"editor.cursorBlinking": "expand",	
+  "editor.mouseWheelZoom": true,
+  "editor.mouseWheelScrollSensitivity": 1.5,
+  "editor.minimap.enabled": false,
+  "terminal.integrated.mouseWheelZoom": true,
+  "terminal.integrated.mouseWheelScrollSensitivity": 5,
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.fontWeight": "100",	
+	"terminal.integrated.fontFamily": "Google Sans Code Monospaced", 
+	"workbench.colorCustomizations": {
+    // The main code area (Gemini Dark)
+     "editor.background": "#151515",
+     // "editor.background": "#090909",
+    // "editor.background": "#131314",		
+    
+    // The side bar and activity bar (Gemini Side Panel)
+    "sideBar.background": "#1e1f20",
+    "activityBar.background": "#1e1f20",
+    
+    // Bottom status bar and terminal
+    "statusBar.background": "#131314",
+    "terminal.background": "#131314",
+    
+    // Borders to keep it clean
+    "sideBar.border": "#444746",
+    "editorGroup.border": "#444746"
+	},
+	"dotnet.defaultSolution": "Employee-Management.slnx"
+}

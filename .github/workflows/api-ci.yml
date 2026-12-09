@@ -1,4 +1,4 @@
-name: Validate push code to GitHub
+name: API CI
 
 on: push
   # pull_request:

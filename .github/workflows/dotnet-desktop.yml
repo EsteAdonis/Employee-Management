@@ -1,13 +1,13 @@
 name: Validate pull requests to Dev
 
-on:
-  pull_request:
-    branches:
-      - Dev
-    types:
-      - opened
-      - synchronize
-      - reopened
+on: push
+  # pull_request:
+  #   branches:
+  #     - Dev
+  #   types:
+  #     - opened
+  #     - synchronize
+  #     - reopened
 
 permissions:
   contents: read

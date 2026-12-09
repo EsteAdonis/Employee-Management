@@ -38,6 +38,7 @@ public static class EmployeeEndpoints
 			}
 		});
 
+
 		group.MapGet("/{id:int}", async (int id, EmployeeDbContext context, CancellationToken cancellationToken) =>
 		{
 			try

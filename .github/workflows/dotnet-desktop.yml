@@ -1,13 +1,12 @@
 name: Validate push code to GitHub
 
-on: push
-  # pull_request:
-  #   branches:
-  #     - Dev
-  #   types:
-  #     - opened
-  #     - synchronize
-  #     - reopened
+on:
+  push:
+    paths:
+      - "Employee.WebApi/**"
+      - "Employee.WebApi.Tests/**"
+      - "Employee-Management.slnx"
+      - ".github/workflows/api-ci.yml"
 
 permissions:
   contents: read

@@ -1,0 +1,35 @@
+name: Validate pull requests to Dev
+
+on:
+  pull_request:
+    branches:
+      - Dev
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore Employee-Management.slnx
+
+      - name: Build solution
+        run: dotnet build Employee-Management.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test Employee-Management.slnx --configuration Release --no-build

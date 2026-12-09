@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Employee.WebApi.DTOs;
 using Employee.WebApi.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,40 @@ public static class EmployeeEndpoints
 	public static RouteGroupBuilder MapEmployeeEndpoints(this IEndpointRouteBuilder routes)
 	{
 		var group = routes.MapGroup("/api/Employee").WithTags("Employee");
+
+		group.MapPost("/login", async (LoginDto login, EmployeeDbContext context, CancellationToken cancellationToken) =>
+		{
+			try
+			{
+				var validationResults = new List<ValidationResult>();
+				var validationContext = new ValidationContext(login);
+				if (!Validator.TryValidateObject(login, validationContext, validationResults, validateAllProperties: true))
+					return Results.ValidationProblem(validationResults
+						.SelectMany(result => result.MemberNames.Select(member => (member, result.ErrorMessage ?? "The value is invalid.")))
+						.GroupBy(item => item.member)
+						.ToDictionary(items => items.Key, items => items.Select(item => item.Item2).ToArray()));
+
+				var email = login.Email!.Trim().ToLower();
+				var contactNumber = login.ContactNumber!.Trim();
+				var employee = await context.Employees.AsNoTracking()
+					.FirstOrDefaultAsync(item => item.Email.ToLower() == email && item.ContactNumber == contactNumber, cancellationToken);
+
+				if (employee is null)
+					return Results.Unauthorized();
+
+				return Results.Ok(new
+				{
+					employee.EmployeeId,
+					employee.EmployeeName,
+					employee.Email,
+					Message = "Employee authenticated successfully."
+				});
+			}
+			catch (Exception)
+			{
+				return Results.Problem("An error occurred while authenticating the employee.");
+			}
+		});
 
 		group.MapGet("/", async (int page, int pageSize, EmployeeDbContext context, CancellationToken cancellationToken) =>
 		{

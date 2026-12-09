@@ -3,11 +3,11 @@ name: Angular CI
 on:
   push:
     paths:
-      - "Employee_Manage_App/**"
+      - "Employee_Management_App/**"
       - ".github/workflows/angular-ci.yml"
   pull_request:
     paths:
-      - "Employee_Manage_App/**"
+      - "Employee_Management_App/**"
       - ".github/workflows/angular-ci.yml"
   workflow_dispatch:
 

@@ -1,1 +1,126 @@
-<p>login works!</p>
+<main class="login-page container-fluid d-flex align-items-center justify-content-center p-3 p-md-4">
+  <div class="login-orb login-orb-one" aria-hidden="true"></div>
+  <div class="login-orb login-orb-two" aria-hidden="true"></div>
+
+  <section class="login-shell row g-0 overflow-hidden" aria-labelledby="login-title">
+    <aside class="login-aside col-lg-5 d-none d-lg-flex flex-column justify-content-between p-5">
+      <a class="brand-lockup" href="/" aria-label="Employee Hub home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-name">employee hub<span>.</span></span>
+      </a>
+
+      <div class="aside-copy">
+        <span class="eyebrow"><span class="status-dot"></span> PEOPLE OPERATIONS</span>
+        <h2>Good work<br />starts <span>together.</span></h2>
+        <p>One calm place to manage your team, stay in sync, and keep work moving.</p>
+      </div>
+
+      <div class="aside-footer">
+        <div class="avatar-stack" aria-hidden="true">
+          <span>JD</span><span>AR</span><span>MK</span><span class="avatar-more">+</span>
+        </div>
+        <span>Made for teams that move forward.</span>
+      </div>
+      <div class="aside-grid" aria-hidden="true"></div>
+    </aside>
+
+    <div class="login-main col-12 col-lg-7 d-flex align-items-center justify-content-center p-4 p-sm-5">
+      <div class="login-form-wrap w-100">
+        <a class="brand-lockup mobile-brand d-lg-none" href="/" aria-label="Employee Hub home">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-name">employee hub<span>.</span></span>
+        </a>
+
+        <div class="form-heading">
+          <span class="eyebrow d-lg-none">WELCOME BACK</span>
+          <h1 id="login-title">Sign in to your<br class="d-sm-none" /> account</h1>
+          <p>Enter your details to continue to your workspace.</p>
+        </div>
+
+        <form #loginForm="ngForm" class="login-form" novalidate>
+          <div class="mb-4">
+            <label for="email" class="form-label">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <input
+                #email="ngModel"
+                [(ngModel)]="loginModel.Email"
+                autocomplete="email"
+                class="form-control"
+                id="email"
+                maxlength="50"
+                name="Email"
+                placeholder="you@company.com"
+                required
+                type="email"
+                [attr.aria-invalid]="email.invalid && (email.touched || loginForm.submitted)"
+              />
+            </div>
+            @if (email.invalid && (email.touched || loginForm.submitted)) {
+              <div class="field-error" role="alert">
+                @if (email.errors?.['required']) { <span>Please enter your email address.</span> }
+                @else if (email.errors?.['email']) { <span>Enter a valid email address.</span> }
+                @else if (email.errors?.['maxlength']) { <span>Email must be 50 characters or fewer.</span> }
+              </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="contactNumber" class="form-label">Contact number</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7.2 3.8h2.1l1.2 4.1-1.8 1.5a14 14 0 0 0 5.9 5.9l1.5-1.8 4.1 1.2v2.1a2.2 2.2 0 0 1-2.4 2.2A16.2 16.2 0 0 1 5 6.2a2.2 2.2 0 0 1 2.2-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <input
+                #contactNumber="ngModel"
+                [ngModel]="loginModel.ContactNumber"
+                autocomplete="tel"
+                class="form-control"
+                id="contactNumber"
+                inputmode="numeric"
+                maxlength="10"
+                minlength="10"
+                name="ContactNumber"
+                pattern="[0-9]{10}"
+                placeholder="10-digit phone number"
+                required
+                type="tel"
+                (ngModelChange)="onContactNumberChange($event)"
+                [attr.aria-invalid]="contactNumber.invalid && (contactNumber.touched || loginForm.submitted)"
+              />
+            </div>
+            <div class="field-hint">Use 10 digits, with no spaces or symbols.</div>
+            @if (contactNumber.invalid && (contactNumber.touched || loginForm.submitted)) {
+              <div class="field-error" role="alert">
+                @if (contactNumber.errors?.['required']) { <span>Please enter your contact number.</span> }
+                @else { <span>Enter exactly 10 digits.</span> }
+              </div>
+            }
+          </div>
+
+          <div class="form-options d-flex justify-content-between align-items-center mb-4">
+            <label class="remember-option d-flex align-items-center gap-2">
+              <input class="form-check-input mt-0" type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <span class="subtle-link">Need help?</span>
+          </div>
+
+          <button class="btn sign-in-button w-100" type="button" [disabled]="loginForm.invalid">
+            <span>Continue to workspace</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="security-note"><span aria-hidden="true">✦</span> Your team workspace, all in one place.</p>
+        </form>
+
+        <footer class="login-footer">© 2026 Employee Hub <span>·</span> Built for better work</footer>
+      </div>
+    </div>
+  </section>
+</main>

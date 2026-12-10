@@ -37,7 +37,7 @@
           <p>Enter your details to continue to your workspace.</p>
         </div>
 
-        <form #loginForm="ngForm" class="login-form" novalidate>
+        <form #loginForm="ngForm" class="login-form" novalidate (ngSubmit)="onSubmit()">
           <div class="mb-4">
             <label for="email" class="form-label">Email address</label>
             <div class="input-wrap">
@@ -109,11 +109,19 @@
             <span class="subtle-link">Need help?</span>
           </div>
 
-          <button class="btn sign-in-button w-100" type="button" [disabled]="loginForm.invalid">
-            <span>Continue to workspace</span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+          @if (errorMessage) {
+            <div class="field-error server-error" role="alert" aria-live="polite">{{ errorMessage }}</div>
+          }
+
+          <button class="btn sign-in-button w-100" type="submit" [disabled]="loginForm.invalid || isSubmitting">
+            @if (isSubmitting) {
+              <span>Checking your details...</span>
+            } @else {
+              <span>Continue to workspace</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            }
           </button>
 
           <p class="security-note"><span aria-hidden="true">✦</span> Your team workspace, all in one place.</p>

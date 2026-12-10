@@ -54,7 +54,7 @@ jobs:
         run: pnpm test --watch=false
 
       - name: Build production app
-        run: pnpm build -- --configuration production
+        run: pnpm build --configuration production
 
       - name: Upload production build
         uses: actions/upload-artifact@v7

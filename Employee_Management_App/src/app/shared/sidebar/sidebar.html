@@ -1,0 +1,52 @@
+<aside
+  #sidebarPanel
+  id="employee-sidebar"
+  class="sidebar"
+  aria-label="Employee management navigation"
+  [attr.role]="mobileOpen ? 'dialog' : null"
+  [attr.aria-modal]="mobileOpen ? 'true' : null"
+  (keydown)="trapFocus($event)"
+>
+  <div class="sidebar-brand-row">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      @if (!collapsed || mobileOpen) {
+        <span class="brand-name">Employe Management</span>
+      }
+    </div>
+
+    <button
+      class="sidebar-toggle"
+      type="button"
+      [attr.aria-expanded]="!collapsed"
+      [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+      [title]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+      (click)="toggleRequested.emit()"
+    >
+      <i class="fa-solid" [class.fa-angles-left]="!collapsed" [class.fa-angles-right]="collapsed" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <span class="navigation-label">Navigation</span>
+
+  <nav class="navigation-links" aria-label="Main navigation">
+    @for (link of links; track link.route) {
+      <a
+        class="navigation-link"
+        [routerLink]="link.route"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="link.label"
+        [title]="link.label"
+        (click)="closeRequested.emit()"
+      >
+        <i [class]="'fa-solid ' + link.icon" aria-hidden="true"></i>
+        @if (!collapsed || mobileOpen) {
+          <span class="navigation-link-label">{{ link.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+</aside>

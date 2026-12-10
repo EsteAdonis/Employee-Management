@@ -1,0 +1,146 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #eef2f7;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #090d14;
+  background-image: radial-gradient(ellipse at 12% 12%, rgb(37 74 112 / 18%), transparent 34%),
+    radial-gradient(ellipse at 92% 88%, rgb(58 54 116 / 15%), transparent 32%);
+}
+
+.login-orb {
+  position: absolute;
+  z-index: -1;
+  width: 22rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(126 160 194 / 8%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-orb::after,
+.login-orb::before {
+  position: absolute;
+  border: 1px solid rgb(126 160 194 / 7%);
+  border-radius: inherit;
+  content: '';
+  inset: 1.7rem;
+}
+
+.login-orb::after { inset: 3.4rem; }
+.login-orb-one { top: -14rem; left: -10rem; animation: drift 18s ease-in-out infinite alternate; }
+.login-orb-two { right: -14rem; bottom: -15rem; width: 30rem; animation: drift 22s ease-in-out infinite alternate-reverse; }
+
+.login-shell {
+  position: relative;
+  width: min(100%, 1080px);
+  min-height: min(720px, calc(100vh - 3rem));
+  border: 1px solid rgb(150 173 200 / 13%);
+  border-radius: 22px;
+  background: #101722;
+  box-shadow: 0 32px 100px rgb(0 0 0 / 42%), 0 1px 0 rgb(255 255 255 / 3%) inset;
+  animation: arrive 650ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.login-aside {
+  position: relative;
+  min-height: 670px;
+  overflow: hidden;
+  border-right: 1px solid rgb(151 179 205 / 12%);
+  background: linear-gradient(145deg, #142538 0%, #101c2b 54%, #172333 100%);
+}
+
+.login-aside > *:not(.aside-grid) { z-index: 1; }
+.aside-grid {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: -250px;
+  bottom: -205px;
+  border: 1px solid rgb(145 179 208 / 12%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 32px rgb(145 179 208 / 2%), 0 0 0 64px rgb(145 179 208 / 2%), 0 0 0 96px rgb(145 179 208 / 2%);
+}
+
+.brand-lockup { display: inline-flex; align-items: center; gap: 11px; width: fit-content; color: #f3f6fa; text-decoration: none; }
+.brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgb(177 207 232 / 30%); border-radius: 11px; background: linear-gradient(145deg, #91b6ce, #42657e); color: #10202f; font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; box-shadow: 0 5px 18px rgb(81 135 171 / 25%); }
+.brand-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -.6px; }
+.brand-name > span { color: #9bc4dd; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #8ca6bc; font-size: 10px; font-weight: 700; letter-spacing: 1.55px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #80c9b1; box-shadow: 0 0 12px rgb(128 201 177 / 65%); }
+.aside-copy { max-width: 350px; margin-top: -20px; }
+.aside-copy h2 { margin: 22px 0 18px; color: #f1f5f8; font-family: 'Segoe UI', Arial, sans-serif; font-size: clamp(38px, 4vw, 50px); font-weight: 700; letter-spacing: -2.4px; line-height: 1.12; }
+.aside-copy h2 span { color: #9bc4dd; }
+.aside-copy p { max-width: 300px; color: #a0afbc; font-size: 14px; line-height: 1.8; }
+.aside-footer { display: flex; align-items: center; gap: 13px; color: #8f9eac; font-size: 11px; }
+.avatar-stack { display: flex; padding-left: 3px; }
+.avatar-stack span { display: grid; width: 27px; height: 27px; margin-left: -4px; place-items: center; border: 2px solid #142538; border-radius: 50%; background: #526e7d; color: #edf2f6; font-size: 8px; font-weight: 700; }
+.avatar-stack span:nth-child(2) { background: #856e69; }
+.avatar-stack span:nth-child(3) { background: #657c67; }
+.avatar-stack span.avatar-more { background: #263d50; color: #a9bed0; }
+
+.login-main { background: linear-gradient(135deg, #111925, #101722 70%); }
+.login-form-wrap { max-width: 395px; }
+.mobile-brand { margin-bottom: 52px; }
+.form-heading { margin-bottom: 36px; }
+.form-heading h1 { margin: 0 0 12px; color: #f2f5f8; font-family: 'Segoe UI', Arial, sans-serif; font-size: clamp(30px, 4vw, 36px); font-weight: 700; letter-spacing: -1.5px; line-height: 1.2; }
+.form-heading p { margin: 0; color: #8997a6; font-size: 13px; line-height: 1.7; }
+.form-label { margin-bottom: 9px; color: #c8d1da; font-size: 12px; font-weight: 600; }
+.input-wrap { position: relative; }
+.input-icon { position: absolute; z-index: 2; top: 50%; left: 15px; width: 19px; height: 19px; color: #74879a; transform: translateY(-50%); pointer-events: none; }
+.login-form .form-control { height: 51px; padding: 0 14px 0 45px; border: 1px solid #273646; border-radius: 9px; background: #141e2a; color: #edf2f6; font-size: 13px; transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+.login-form .form-control::placeholder { color: #5e6d7c; }
+.login-form .form-control:hover { border-color: #3a5063; }
+.login-form .form-control:focus { border-color: #75a8c7; background: #162331; box-shadow: 0 0 0 3px rgb(117 168 199 / 14%); color: #f3f7fa; }
+.login-form .form-control[aria-invalid='true'] { border-color: #cc7779; }
+.field-hint { margin-top: 8px; color: #758596; font-size: 11px; }
+.field-error { margin-top: 8px; color: #ed9a9b; font-size: 11px; }
+.form-options { margin-top: 20px; font-size: 11px; }
+.remember-option { color: #9ba8b5; cursor: pointer; }
+.login-form .form-check-input { width: 15px; height: 15px; border-color: #415163; background-color: #151f2b; cursor: pointer; }
+.login-form .form-check-input:checked { border-color: #83b1cc; background-color: #5c92b0; }
+.login-form .form-check-input:focus { border-color: #83b1cc; box-shadow: 0 0 0 3px rgb(117 168 199 / 14%); }
+.subtle-link { color: #9bc4dd; text-decoration: none; transition: color 160ms ease; }
+.subtle-link:hover { color: #d0e8f5; text-decoration: underline; }
+.sign-in-button { display: flex; height: 51px; align-items: center; justify-content: center; gap: 11px; border: 1px solid #97c1da; border-radius: 9px; background: linear-gradient(105deg, #a6c8dc, #84abc4); color: #122332; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgb(100 157 191 / 13%); transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease; }
+.sign-in-button svg { width: 17px; height: 17px; transition: transform 180ms ease; }
+.sign-in-button:hover:not(:disabled) { border-color: #c1deec; background: linear-gradient(105deg, #c0dbe8, #9fc1d5); color: #10202d; box-shadow: 0 10px 28px rgb(100 157 191 / 23%); transform: translateY(-1px); }
+.sign-in-button:hover:not(:disabled) svg { transform: translateX(3px); }
+.sign-in-button:focus-visible { outline: 3px solid rgb(155 196 221 / 50%); outline-offset: 3px; }
+.sign-in-button:disabled { border-color: #324351; background: #263744; color: #738797; box-shadow: none; cursor: not-allowed; }
+.security-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 19px 0 0; color: #68798a; font-size: 10px; }
+.security-note span { color: #8fb5cc; }
+.login-footer { margin-top: 52px; color: #687787; font-size: 10px; text-align: center; }
+.login-footer span { margin: 0 4px; color: #445462; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes drift { from { transform: translate3d(-8px, -6px, 0); } to { transform: translate3d(15px, 12px, 0); } }
+
+@media (max-width: 991.98px) {
+  .login-shell { width: min(100%, 510px); min-height: auto; }
+  .login-main { min-height: min(720px, calc(100vh - 3rem)); }
+  .login-form-wrap { max-width: 380px; }
+  .mobile-brand { margin-bottom: 50px; }
+}
+
+@media (max-width: 575.98px) {
+  .login-page { align-items: flex-start !important; padding: 0 !important; }
+  .login-shell { min-height: 100vh; border: 0; border-radius: 0; }
+  .login-main { min-height: 100vh; align-items: flex-start !important; padding: 30px 24px 26px !important; }
+  .login-form-wrap { padding-top: 18px; }
+  .mobile-brand { margin-bottom: 56px; }
+  .form-heading { margin-bottom: 31px; }
+  .login-footer { margin-top: 45px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

@@ -1,20 +1,20 @@
 import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
-import { Header } from './pages/header/header';
-import { Dashboard } from './pages/dashboard/dashboard';
-import { EmployeeForm } from './pages/employee-form/employee-form';
-import { EmployeeList } from './pages/employee-list/employee-list';
-import { Deparment } from './pages/deparment/deparment';
-import { Designation } from './pages/designation/designation';
 
 export const routes: Routes = [
 	{ path: '', redirectTo: 'login', pathMatch: 'full'},
-	{ path: 'login', component: Login	},
-	{ path: '', component: Header, children: [
-		{ path: 'dashboard', component: Dashboard },
-		{ path: 'new-employee', component: EmployeeForm },
-		{ path: 'employee-list', component: EmployeeList },
-		{ path: 'department', component: Deparment },
-		{ path: 'designation', component: Designation },
+	{
+		path: 'login',
+		component: Login,
+	},
+	{
+		path: '',
+		loadComponent: () => import('./pages/header/header').then(module => module.Header),
+		children: [
+			{ path: 'dashboard', loadComponent: () => import('./pages/dashboard/dashboard').then(module => module.Dashboard) },
+			{ path: 'new-employee', loadComponent: () => import('./pages/employee-form/employee-form').then(module => module.EmployeeForm) },
+			{ path: 'employee-list', loadComponent: () => import('./pages/employee-list/employee-list').then(module => module.EmployeeList) },
+			{ path: 'department', loadComponent: () => import('./pages/deparment/deparment').then(module => module.Deparment) },
+			{ path: 'designation', loadComponent: () => import('./pages/designation/designation').then(module => module.Designation) },
 	]}
 ];

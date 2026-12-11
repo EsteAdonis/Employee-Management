@@ -1,2 +1,42 @@
-<p>header works!</p>
-<router-outlet />
+<div class="workspace-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <app-sidebar
+    [collapsed]="sidebarCollapsed"
+    [mobileOpen]="mobileMenuOpen"
+    [class.is-collapsed]="sidebarCollapsed"
+    [class.mobile-open]="mobileMenuOpen"
+    [attr.inert]="isMobileViewport && !mobileMenuOpen ? '' : null"
+    (closeRequested)="closeMobileNavigation()"
+    (toggleRequested)="toggleSidebar()"
+  />
+
+  @if (mobileMenuOpen) {
+    <button
+      class="workspace-backdrop"
+      type="button"
+      aria-hidden="true"
+      tabindex="-1"
+      (click)="closeMobileNavigation()"
+    ></button>
+  }
+
+  <div class="workspace-main" [attr.inert]="mobileMenuOpen ? '' : null">
+    <header class="mobile-topbar">
+      <button
+        class="mobile-menu-toggle"
+        #mobileMenuToggle
+        type="button"
+        aria-controls="employee-sidebar"
+        [attr.aria-expanded]="mobileMenuOpen"
+        [attr.aria-label]="mobileMenuOpen ? 'Close navigation' : 'Open navigation'"
+        (click)="toggleSidebar()"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <h1>Employe Management</h1>
+    </header>
+
+    <main class="workspace-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

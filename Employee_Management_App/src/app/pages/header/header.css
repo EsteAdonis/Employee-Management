@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #eef2f7;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.workspace-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 264px minmax(0, 1fr);
+  background: #090d14;
+  background-image: radial-gradient(ellipse at 12% 12%, rgb(37 74 112 / 18%), transparent 34%),
+    radial-gradient(ellipse at 92% 88%, rgb(58 54 116 / 15%), transparent 32%);
+}
+
+.workspace-shell.sidebar-collapsed {
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.workspace-main {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.workspace-content {
+  min-width: 0;
+  flex: 1;
+  padding: clamp(18px, 3vw, 36px);
+}
+
+.mobile-topbar {
+  display: none;
+}
+
+.workspace-backdrop {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .workspace-shell,
+  .workspace-shell.sidebar-collapsed {
+    display: block;
+  }
+
+  .workspace-main {
+    min-height: 100dvh;
+  }
+
+  .mobile-topbar {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    min-height: 66px;
+    align-items: center;
+    gap: 13px;
+    padding: 0 18px;
+    border-bottom: 1px solid rgb(151 179 205 / 12%);
+    background: rgb(16 23 34 / 94%);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-topbar h1 {
+    margin: 0;
+    color: #f2f5f8;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.45px;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid rgb(151 179 205 / 16%);
+    border-radius: 9px;
+    background: #141e2a;
+    color: #a6c8dc;
+  }
+
+  .mobile-menu-toggle:focus-visible {
+    outline: 3px solid rgb(155 196 221 / 58%);
+    outline-offset: 2px;
+  }
+
+  .workspace-backdrop {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(3 7 12 / 62%);
+  }
+
+  .workspace-content {
+    padding: 22px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-toggle,
+  .workspace-backdrop {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}

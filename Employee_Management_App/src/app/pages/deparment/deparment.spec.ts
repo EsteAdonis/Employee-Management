@@ -8,7 +8,7 @@ describe('Deparment', () => {
   let http: HttpTestingController;
   let page: HTMLElement;
   const url = 'http://localhost:5226/api/Deparment';
-  const listUrl = `${url}?page=1&pageSize=10`;
+  const listUrl = `${url}?page=1&pageSize=5`;
   const department = { departmentId: 7, departName: 'Engineering', isActive: true };
 
   function load(records = [department]): void {

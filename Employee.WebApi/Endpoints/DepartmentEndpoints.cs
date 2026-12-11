@@ -10,9 +10,25 @@ public static class DepartmentEndpoints
 	{
 		var group = routes.MapGroup("/api/Deparment").WithTags("Deparment");
 
-		group.MapGet("/", async (EmployeeDbContext context, CancellationToken cancellationToken) =>
+		group.MapGet("/", async (int page, int pageSize, EmployeeDbContext context, CancellationToken cancellationToken) =>
 		{
-			try { return Results.Ok(await context.Departments.AsNoTracking().ToListAsync(cancellationToken)); }
+			try
+			{
+				if (page < 1 || pageSize < 1 || pageSize > 100)
+					return Results.BadRequest("Page must be at least 1 and pageSize must be between 1 and 100.");
+
+				var departments = context.Departments.AsNoTracking().OrderBy(department => department.DepartmentId);
+				var totalCount = await departments.CountAsync(cancellationToken);
+				var items = await departments.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(cancellationToken);
+				return Results.Ok(new
+				{
+					Page = page,
+					PageSize = pageSize,
+					TotalCount = totalCount,
+					TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize),
+					Items = items
+				});
+			}
 			catch (Exception) { return Results.Problem("An error occurred while retrieving departments."); }
 		});
 

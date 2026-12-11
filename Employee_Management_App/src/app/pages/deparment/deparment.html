@@ -83,9 +83,16 @@
       </div>
       <footer class="grid-footer" aria-live="polite">
         @if (loading()) { Refreshing department list... }
-        @else if (!loadError()) { {{ departments().length }} department{{ departments().length === 1 ? '' : 's' }} registered }
+        @else if (!loadError()) { {{ totalCount() }} department{{ totalCount() === 1 ? '' : 's' }} registered }
         @else { Department list could not be refreshed. }
       </footer>
+      @if (totalPages() > 1) {
+        <nav class="pagination" aria-label="Department pages">
+          <button type="button" class="secondary-button" (click)="changePage(page() - 1)" [disabled]="busy() || page() === 1">Previous</button>
+          <span>Page {{ page() }} of {{ totalPages() }}</span>
+          <button type="button" class="secondary-button" (click)="changePage(page() + 1)" [disabled]="busy() || page() === totalPages()">Next</button>
+        </nav>
+      }
     </section>
 
     <section class="panel form-panel" aria-labelledby="form-title">

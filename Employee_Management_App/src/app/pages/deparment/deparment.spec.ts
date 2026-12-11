@@ -8,10 +8,11 @@ describe('Deparment', () => {
   let http: HttpTestingController;
   let page: HTMLElement;
   const url = 'http://localhost:5226/api/Deparment';
+  const listUrl = `${url}?page=1&pageSize=5`;
   const department = { departmentId: 7, departName: 'Engineering', isActive: true };
 
   function load(records = [department]): void {
-    http.expectOne({ method: 'GET', url }).flush(records);
+    http.expectOne({ method: 'GET', url: listUrl }).flush({ page: 1, pageSize: 10, totalCount: records.length, totalPages: records.length ? 1 : 0, items: records });
     fixture.detectChanges();
   }
 
@@ -154,7 +155,7 @@ describe('Deparment', () => {
   });
 
   it('allows retry after a network failure and distinguishes failure from an empty list', () => {
-    http.expectOne(url).error(new ProgressEvent('error'));
+    http.expectOne(listUrl).error(new ProgressEvent('error'));
     fixture.detectChanges();
     expect(page.textContent).toContain('Cannot reach the Web API');
     expect(page.textContent).not.toContain('No departments yet');
@@ -169,7 +170,7 @@ describe('Deparment', () => {
     enterName('Finance');
     click('Acept');
     http.expectOne({ method: 'POST', url }).flush({ departmentId: 8, departName: 'Finance', isActive: true });
-    http.expectOne({ method: 'GET', url }).flush({}, { status: 500, statusText: 'Server Error' });
+    http.expectOne({ method: 'GET', url: listUrl }).flush({}, { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
     expect(page.textContent).toContain('Department created successfully.');
     expect(page.textContent).toContain('Any displayed records may be out of date.');

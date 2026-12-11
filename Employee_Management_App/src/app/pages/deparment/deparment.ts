@@ -18,6 +18,10 @@ export class Deparment implements OnInit {
   private readonly formHeading = viewChild<ElementRef<HTMLHeadingElement>>('formHeading');
 
   protected readonly departments = signal<Department[]>([]);
+  protected readonly page = signal(1);
+  protected readonly pageSize = 5;
+  protected readonly totalCount = signal(0);
+  protected readonly totalPages = signal(0);
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly editingId = signal<number | null>(null);
@@ -44,12 +48,23 @@ export class Deparment implements OnInit {
     if (this.loading()) return;
     this.loading.set(true);
     this.loadError.set('');
-    this.service.getDepartments()
+    this.service.getDepartments(this.page(), this.pageSize)
       .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.loading.set(false)))
       .subscribe({
-        next: departments => this.departments.set(departments),
+        next: result => {
+          this.departments.set(result.items);
+          this.totalCount.set(result.totalCount);
+          this.totalPages.set(result.totalPages);
+        },
         error: error => this.loadError.set(this.errorMessage(error, 'Unable to load departments. Please retry.')),
       });
+  }
+
+  protected changePage(page: number): void {
+    if (this.busy() || page < 1 || page > this.totalPages() || page === this.page()) return;
+    this.page.set(page);
+    this.pendingDeleteId.set(null);
+    this.loadDepartments();
   }
 
   protected editDepartment(id: number): void {

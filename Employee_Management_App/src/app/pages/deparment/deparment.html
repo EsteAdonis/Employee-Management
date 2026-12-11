@@ -1,1 +1,137 @@
-<p>deparment works!</p>
+<section class="department-page" aria-labelledby="department-title">
+  <header class="page-heading">
+    <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PEOPLE OPERATIONS</span>
+    <h1 id="department-title">Departments</h1>
+    <p>Organize your team. Create departments and keep their details up to date.</p>
+  </header>
+
+  @if (successMessage()) {
+    <div class="notice notice-success" role="status">{{ successMessage() }}</div>
+  }
+  @if (actionError()) {
+    <div class="notice notice-error" role="alert">{{ actionError() }}</div>
+  }
+
+  <div class="department-layout">
+    <section class="panel grid-panel" aria-labelledby="grid-title" [attr.aria-busy]="loading()">
+      <header class="panel-heading">
+        <div>
+          <h2 id="grid-title">Registered departments</h2>
+          <p>Manage the departments in your workspace.</p>
+        </div>
+        <button type="button" class="secondary-button refresh-button" (click)="loadDepartments()" [disabled]="busy()">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Refresh
+        </button>
+      </header>
+      @if (loadError()) {
+        <div class="notice notice-error grid-notice" role="alert">
+          {{ loadError() }} Any displayed records may be out of date.
+        </div>
+      }
+      <div class="table-scroll" role="region" aria-label="Registered departments table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Id</th><th scope="col">Department Name</th><th scope="col">Active</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            @for (department of departments(); track department.departmentId) {
+              <tr [class.selected-row]="editingId() === department.departmentId">
+                <td class="id-cell">{{ department.departmentId }}</td>
+                <td class="name-cell">{{ department.departName || 'Unnamed department' }}</td>
+                <td><span class="status-badge" [class.active]="department.isActive" [class.inactive]="!department.isActive">
+                  <span aria-hidden="true"></span>{{ department.isActive ? 'Active' : 'Inactive' }}
+                </span></td>
+                <td>
+                  @if (pendingDeleteId() === department.departmentId) {
+                    <div class="delete-confirmation">
+                      <span>Delete this department?</span>
+                      <div class="row-actions">
+                        <button type="button" class="danger-button" (click)="deleteDepartment(department.departmentId)" [disabled]="busy()">
+                          {{ deletingId() === department.departmentId ? 'Deleting...' : 'Confirm delete' }}
+                        </button>
+                        <button type="button" class="secondary-button" (click)="pendingDeleteId.set(null)" [disabled]="busy()">Cancel</button>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="row-actions">
+                      <button type="button" class="secondary-button" (click)="editDepartment(department.departmentId)" [disabled]="busy()"
+                        [attr.aria-label]="'Update department ' + department.departmentId + ': ' + department.departName">
+                        <i class="fa-solid fa-pen" aria-hidden="true"></i>{{ fetchingId() === department.departmentId ? 'Loading...' : 'Update' }}
+                      </button>
+                      <button type="button" class="danger-button" (click)="requestDelete(department.departmentId)" [disabled]="busy()"
+                        [attr.aria-label]="'Delete department ' + department.departmentId + ': ' + department.departName">
+                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete
+                      </button>
+                    </div>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="empty-state">
+                @if (loading()) {
+                  <span role="status">Loading departments...</span>
+                } @else if (loadError()) {
+                  <span>The department list is unavailable. Use Refresh to try again.</span>
+                } @else {
+                  <i class="fa-regular fa-building" aria-hidden="true"></i>
+                  <strong>No departments yet</strong><span>Create your first department using the form.</span>
+                }
+              </td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <footer class="grid-footer" aria-live="polite">
+        @if (loading()) { Refreshing department list... }
+        @else if (!loadError()) { {{ departments().length }} department{{ departments().length === 1 ? '' : 's' }} registered }
+        @else { Department list could not be refreshed. }
+      </footer>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <header class="form-heading">
+        <span class="form-mark" aria-hidden="true"><i class="fa-regular fa-building"></i></span>
+        <span class="eyebrow">{{ editingId() === null ? 'GROW YOUR WORKSPACE' : 'DEPARTMENT DETAILS' }}</span>
+        <h2 #formHeading id="form-title" tabindex="-1">{{ editingId() === null ? 'New department' : 'Edit department' }}</h2>
+        <p>{{ editingId() === null ? 'Enter the details to add a department.' : 'Update the details for department #' + editingId() + '.' }}</p>
+      </header>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <fieldset [disabled]="busy()">
+          <div class="field-group">
+            <label for="department-name" class="form-label">Department Name</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-building input-icon" aria-hidden="true"></i>
+              <input id="department-name" class="form-control" type="text" formControlName="departName" maxlength="50"
+                placeholder="e.g. Human Resources" required aria-describedby="name-hint name-error"
+                [attr.aria-invalid]="form.controls.departName.invalid && form.controls.departName.touched" />
+            </div>
+            <p class="field-hint" id="name-hint">Enter a department name, up to 50 characters.</p>
+            <div id="name-error" class="field-error" aria-live="polite">
+              @if (form.controls.departName.invalid && form.controls.departName.touched) {
+                @if (form.controls.departName.hasError('maxlength')) { Department name must be 50 characters or fewer. }
+                @else { Please enter a department name. }
+              }
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="department-active" class="form-label">Is Active</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-toggle-on input-icon" aria-hidden="true"></i>
+              <select id="department-active" class="form-control" formControlName="isActive" aria-describedby="active-hint">
+                <option [ngValue]="true">Active</option>
+                <option [ngValue]="false">Inactive</option>
+              </select>
+            </div>
+            <p class="field-hint" id="active-hint">Choose whether this department is active or inactive.</p>
+          </div>
+          <button type="submit" class="accept-button" [disabled]="busy() || form.invalid">
+            {{ saving() ? 'Saving...' : 'Acept' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          @if (editingId() !== null) {
+            <button type="button" class="secondary-button cancel-button" (click)="cancelEdit()" [disabled]="busy()">Cancel edit</button>
+          }
+        </fieldset>
+      </form>
+    </section>
+  </div>
+</section>
